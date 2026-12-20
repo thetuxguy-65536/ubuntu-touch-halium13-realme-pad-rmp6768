@@ -1,0 +1,54 @@
+#!/sbin/sh
+OUTFD="$2"
+ZIP="$3"
+
+ui_print() {
+    echo "ui_print $1" >> /proc/self/fd/"$OUTFD"
+    echo "ui_print" >> /proc/self/fd/"$OUTFD"
+}
+
+abort() {
+    ui_print "ERROR: $1"
+    exit 1
+}
+
+ui_print "============================================="
+ui_print " Ubuntu Touch 24.04 Noble (Halium 13)"
+ui_print " Realme Pad (RMP2102 / MT8786 / mt6768)"
+ui_print "============================================="
+
+USERDATA_DEV="/dev/block/by-name/userdata"
+[ -e "$USERDATA_DEV" ] || USERDATA_DEV="/dev/block/mmcblk0p46"
+BOOT_DEV="/dev/block/by-name/boot"
+[ -e "$BOOT_DEV" ] || BOOT_DEV="/dev/block/mmcblk0p39"
+
+[ -e "$USERDATA_DEV" ] || abort "userdata partition not found"
+[ -e "$BOOT_DEV" ] || abort "boot partition not found"
+
+ui_print "- Unmounting /data and /sdcard..."
+umount -l /sdcard 2>/dev/null || true
+umount -l /data 2>/dev/null || true
+umount -l /tmp/ud 2>/dev/null || true
+umount -l /tmp/ut_data 2>/dev/null || true
+sleep 1
+
+ui_print "- Formatting userdata as unencrypted ext4..."
+mke2fs -t ext4 -F -L userdata "$USERDATA_DEV" >/dev/null 2>&1 || abort "mke2fs failed"
+
+mkdir -p /tmp/ut_data
+mount -t ext4 "$USERDATA_DEV" /tmp/ut_data || abort "Failed to mount userdata"
+
+ui_print "- Extracting ut-rootfs.img (takes 1-2 minutes)..."
+unzip -p "$ZIP" ut-rootfs.img.gz | gzip -dc > /tmp/ut_data/ut-rootfs.img || abort "Failed to extract ut-rootfs.img"
+
+ui_print "- Flashing halium-boot.img to boot..."
+unzip -p "$ZIP" boot.img | dd of="$BOOT_DEV" bs=4096 || abort "Failed to flash boot.img"
+
+ui_print "- Syncing and unmounting..."
+sync
+umount /tmp/ut_data 2>/dev/null || true
+
+ui_print "============================================="
+ui_print " Installation complete! Reboot to System."
+ui_print "============================================="
+exit 0

@@ -1,0 +1,6 @@
+vndk: 33 (Android 13)
+hardware: mt8786 / board.platform: mt6768
+allocator: android.hardware.graphics.allocator@4.0::IAllocator/default
+mapper: android.hardware.graphics.mapper@4.0::IMapper/default
+composer: android.hardware.graphics.composer@2.1::IComposer/default
+hwcomposer_lib: hwcomposer.mt6768.so

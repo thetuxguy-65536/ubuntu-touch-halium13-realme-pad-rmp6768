@@ -1,0 +1,146 @@
+/dev/block/by-name:
+total 0
+drwxr-xr-x 2 root root 1080 2026-12-20 10:48 .
+drwxr-xr-x 6 root root 2560 2026-12-20 10:49 ..
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 boot -> /dev/block/mmcblk0p39
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 boot_para -> /dev/block/mmcblk0p24
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 cache -> /dev/block/mmcblk0p45
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 cdt_engineering -> /dev/block/mmcblk0p26
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 dtbo -> /dev/block/mmcblk0p41
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 efuse -> /dev/block/mmcblk0p23
+lrwxrwxrwx 1 root root   20 2026-12-20 10:48 expdb -> /dev/block/mmcblk0p8
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 flashinfo -> /dev/block/mmcblk0p48
+lrwxrwxrwx 1 root root   20 2026-12-20 10:48 frp -> /dev/block/mmcblk0p9
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 gz1 -> /dev/block/mmcblk0p35
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 gz2 -> /dev/block/mmcblk0p36
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 lk -> /dev/block/mmcblk0p37
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 lk2 -> /dev/block/mmcblk0p38
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 logo -> /dev/block/mmcblk0p27
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 md1img -> /dev/block/mmcblk0p29
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 md_udc -> /dev/block/mmcblk0p13
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 metadata -> /dev/block/mmcblk0p14
+lrwxrwxrwx 1 root root   20 2026-12-20 10:48 misc -> /dev/block/mmcblk0p2
+lrwxrwxrwx 1 root root   18 2026-12-20 10:48 mmcblk0 -> /dev/block/mmcblk0
+lrwxrwxrwx 1 root root   23 2026-12-20 10:48 mmcblk0boot0 -> /dev/block/mmcblk0boot0
+lrwxrwxrwx 1 root root   23 2026-12-20 10:48 mmcblk0boot1 -> /dev/block/mmcblk0boot1
+lrwxrwxrwx 1 root root   22 2026-12-20 10:48 mmcblk0rpmb -> /dev/block/mmcblk0rpmb
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 nvcfg -> /dev/block/mmcblk0p15
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 nvdata -> /dev/block/mmcblk0p16
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 nvram -> /dev/block/mmcblk0p25
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 ocdt -> /dev/block/mmcblk0p28
+lrwxrwxrwx 1 root root   20 2026-12-20 10:48 oppo_custom -> /dev/block/mmcblk0p7
+lrwxrwxrwx 1 root root   20 2026-12-20 10:48 opporeserve1 -> /dev/block/mmcblk0p4
+lrwxrwxrwx 1 root root   20 2026-12-20 10:48 opporeserve2 -> /dev/block/mmcblk0p5
+lrwxrwxrwx 1 root root   20 2026-12-20 10:48 opporeserve3 -> /dev/block/mmcblk0p6
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 otp -> /dev/block/mmcblk0p47
+lrwxrwxrwx 1 root root   20 2026-12-20 10:48 para -> /dev/block/mmcblk0p3
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 persist -> /dev/block/mmcblk0p17
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 proinfo -> /dev/block/mmcblk0p22
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 protect1 -> /dev/block/mmcblk0p18
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 protect2 -> /dev/block/mmcblk0p19
+lrwxrwxrwx 1 root root   20 2026-12-20 10:48 recovery -> /dev/block/mmcblk0p1
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 scp1 -> /dev/block/mmcblk0p31
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 scp2 -> /dev/block/mmcblk0p32
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 sec1 -> /dev/block/mmcblk0p21
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 seccfg -> /dev/block/mmcblk0p20
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 spmfw -> /dev/block/mmcblk0p30
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 sspm_1 -> /dev/block/mmcblk0p33
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 sspm_2 -> /dev/block/mmcblk0p34
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 super -> /dev/block/mmcblk0p44
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 tee1 -> /dev/block/mmcblk0p42
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 tee2 -> /dev/block/mmcblk0p43
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 userdata -> /dev/block/mmcblk0p46
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 vbmeta -> /dev/block/mmcblk0p10
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 vbmeta_system -> /dev/block/mmcblk0p11
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 vbmeta_vendor -> /dev/block/mmcblk0p12
+lrwxrwxrwx 1 root root   21 2026-12-20 10:48 vendor_boot -> /dev/block/mmcblk0p40
+
+/dev/block/mapper:
+total 0
+drwxr-xr-x 3 root root  500 2026-12-20 10:49 .
+drwxr-xr-x 6 root root 2560 2026-12-20 10:49 ..
+drwxr-xr-x 2 root root  480 2026-12-20 10:49 by-uuid
+lrwxrwxrwx 1 root root   16 2026-12-20 10:48 com.android.adbd -> /dev/block/dm-15
+lrwxrwxrwx 1 root root   16 2026-12-20 10:48 com.android.adservices -> /dev/block/dm-31
+lrwxrwxrwx 1 root root   16 2026-12-20 10:48 com.android.art -> /dev/block/dm-18
+lrwxrwxrwx 1 root root   16 2026-12-20 10:48 com.android.cellbroadcast -> /dev/block/dm-29
+lrwxrwxrwx 1 root root   16 2026-12-20 10:48 com.android.conscrypt -> /dev/block/dm-19
+lrwxrwxrwx 1 root root   16 2026-12-20 10:48 com.android.extservices -> /dev/block/dm-22
+lrwxrwxrwx 1 root root   15 2026-12-20 10:48 com.android.ipsec -> /dev/block/dm-6
+lrwxrwxrwx 1 root root   16 2026-12-20 10:48 com.android.media -> /dev/block/dm-26
+lrwxrwxrwx 1 root root   16 2026-12-20 10:48 com.android.media.swcodec -> /dev/block/dm-16
+lrwxrwxrwx 1 root root   16 2026-12-20 10:48 com.android.mediaprovider -> /dev/block/dm-24
+lrwxrwxrwx 1 root root   16 2026-12-20 10:48 com.android.neuralnetworks -> /dev/block/dm-30
+lrwxrwxrwx 1 root root   16 2026-12-20 10:48 com.android.permission -> /dev/block/dm-17
+lrwxrwxrwx 1 root root   15 2026-12-20 10:48 com.android.resolv -> /dev/block/dm-8
+lrwxrwxrwx 1 root root   16 2026-12-20 10:48 com.android.tethering -> /dev/block/dm-23
+lrwxrwxrwx 1 root root   16 2026-12-20 10:48 com.android.uwb -> /dev/block/dm-21
+lrwxrwxrwx 1 root root   16 2026-12-20 10:48 com.android.wifi -> /dev/block/dm-13
+lrwxrwxrwx 1 root root   15 2026-12-20 10:48 odm -> /dev/block/dm-3
+lrwxrwxrwx 1 root root   15 2026-12-20 10:48 product -> /dev/block/dm-2
+lrwxrwxrwx 1 root root   15 2026-12-20 10:48 system -> /dev/block/dm-0
+lrwxrwxrwx 1 root root   15 2026-12-20 10:48 system_ext -> /dev/block/dm-4
+lrwxrwxrwx 1 root root   16 2026-12-20 10:48 userdata -> /dev/block/dm-32
+lrwxrwxrwx 1 root root   15 2026-12-20 10:48 vendor -> /dev/block/dm-1
+--- MOUNTS ---
+/dev/block/dm-0 / ext4 ro,seclabel,relatime 0 0
+/dev/block/dm-1 /vendor erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-2 /product ext4 ro,seclabel,relatime 0 0
+/dev/block/dm-3 /odm erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-4 /system_ext ext4 ro,seclabel,relatime 0 0
+/dev/block/platform/bootdevice/by-name/persist /mnt/vendor/persist ext4 rw,seclabel,nosuid,nodev,noatime,nodelalloc,noauto_da_alloc,commit=1,data=ordered 0 0
+/dev/block/platform/bootdevice/by-name/protect1 /mnt/vendor/protect_f ext4 rw,seclabel,nosuid,nodev,noatime,nodelalloc,noauto_da_alloc,commit=1,data=ordered 0 0
+/dev/block/platform/bootdevice/by-name/protect2 /mnt/vendor/protect_s ext4 rw,seclabel,nosuid,nodev,noatime,nodelalloc,noauto_da_alloc,commit=1,data=ordered 0 0
+/dev/block/platform/bootdevice/by-name/nvdata /mnt/vendor/nvdata ext4 rw,seclabel,nosuid,nodev,noatime,nodelalloc,noauto_da_alloc,commit=1,data=ordered 0 0
+/dev/block/platform/bootdevice/by-name/nvcfg /mnt/vendor/nvcfg ext4 rw,seclabel,nosuid,nodev,noatime,nodelalloc,noauto_da_alloc,commit=1,data=ordered 0 0
+/dev/block/dm-32 /data f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,extent_cache,mode=adaptive,active_logs=6,reserve_root=26569,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier 0 0
+/dev/block/dm-32 /data/user/0 f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,extent_cache,mode=adaptive,active_logs=6,reserve_root=26569,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier 0 0
+tmpfs /data_mirror tmpfs rw,seclabel,nosuid,nodev,noexec,relatime,mode=700,gid=1000 0 0
+/dev/block/dm-32 /data_mirror/data_ce/null f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,extent_cache,mode=adaptive,active_logs=6,reserve_root=26569,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier 0 0
+/dev/block/dm-32 /data_mirror/data_ce/null/0 f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,extent_cache,mode=adaptive,active_logs=6,reserve_root=26569,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier 0 0
+/dev/block/dm-32 /data_mirror/data_de/null f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,extent_cache,mode=adaptive,active_logs=6,reserve_root=26569,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier 0 0
+/dev/block/dm-32 /data_mirror/misc_ce/null f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,extent_cache,mode=adaptive,active_logs=6,reserve_root=26569,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier 0 0
+/dev/block/dm-32 /data_mirror/misc_de/null f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,extent_cache,mode=adaptive,active_logs=6,reserve_root=26569,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier 0 0
+/dev/block/dm-32 /data_mirror/cur_profiles f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,extent_cache,mode=adaptive,active_logs=6,reserve_root=26569,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier 0 0
+/dev/block/dm-32 /data_mirror/ref_profiles f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,extent_cache,mode=adaptive,active_logs=6,reserve_root=26569,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier 0 0
+/dev/block/dm-31 /apex/com.android.adservices@330400000 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-31 /apex/com.android.adservices ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-30 /apex/com.android.neuralnetworks@330400000 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-30 /apex/com.android.neuralnetworks ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-29 /apex/com.android.cellbroadcast@330400000 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-29 /apex/com.android.cellbroadcast ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-26 /apex/com.android.media@330400000 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-26 /apex/com.android.media ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-24 /apex/com.android.mediaprovider@330400000 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-24 /apex/com.android.mediaprovider ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-21 /apex/com.android.uwb@330400000 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-21 /apex/com.android.uwb ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-22 /apex/com.android.extservices@330400000 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-22 /apex/com.android.extservices ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-19 /apex/com.android.conscrypt@330400000 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-19 /apex/com.android.conscrypt ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-18 /apex/com.android.art@330400000 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-18 /apex/com.android.art ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-17 /apex/com.android.permission@330400000 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-17 /apex/com.android.permission ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-8 /apex/com.android.resolv@330400000 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-8 /apex/com.android.resolv ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-23 /apex/com.android.tethering@330400000 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-23 /apex/com.android.tethering ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-15 /apex/com.android.adbd@330400000 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-15 /apex/com.android.adbd ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-16 /apex/com.android.media.swcodec@330400000 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-16 /apex/com.android.media.swcodec ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-13 /apex/com.android.wifi@330400000 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-13 /apex/com.android.wifi ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-6 /apex/com.android.ipsec@330400000 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-6 /apex/com.android.ipsec ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-32 /mnt/pass_through/0/emulated f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,extent_cache,mode=adaptive,active_logs=6,reserve_root=26569,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier 0 0
+/dev/block/dm-32 /mnt/androidwritable/0/emulated/0/Android/data f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,extent_cache,mode=adaptive,active_logs=6,reserve_root=26569,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier 0 0
+/dev/block/dm-32 /mnt/installer/0/emulated/0/Android/data f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,extent_cache,mode=adaptive,active_logs=6,reserve_root=26569,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier 0 0
+/dev/block/dm-32 /mnt/user/0/emulated/0/Android/data f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,extent_cache,mode=adaptive,active_logs=6,reserve_root=26569,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier 0 0
+/dev/block/dm-32 /storage/emulated/0/Android/data f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,extent_cache,mode=adaptive,active_logs=6,reserve_root=26569,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier 0 0
+/dev/block/dm-32 /mnt/androidwritable/0/emulated/0/Android/obb f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,extent_cache,mode=adaptive,active_logs=6,reserve_root=26569,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier 0 0
+/dev/block/dm-32 /mnt/installer/0/emulated/0/Android/obb f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,extent_cache,mode=adaptive,active_logs=6,reserve_root=26569,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier 0 0
+/dev/block/dm-32 /mnt/user/0/emulated/0/Android/obb f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,extent_cache,mode=adaptive,active_logs=6,reserve_root=26569,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier 0 0
+/dev/block/dm-32 /storage/emulated/0/Android/obb f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,extent_cache,mode=adaptive,active_logs=6,reserve_root=26569,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier 0 0

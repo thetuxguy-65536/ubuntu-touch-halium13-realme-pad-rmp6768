@@ -1,0 +1,378 @@
+#!/bin/busybox sh
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+
+/bin/busybox mkdir -p /bin /sbin /usr/bin /usr/sbin /proc /sys /dev /run /tmp /tmpmnt /sysroot /sys/kernel/config
+/bin/busybox --install -s /bin
+
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev 2>/dev/null || mount -t tmpfs -o mode=0755 tmpfs /dev
+mkdir -p /dev/pts /dev/shm /dev/mapper /dev/block/by-name /dev/block/platform/bootdevice/by-name
+mount -t devpts -o newinstance,ptmxmode=0666 devpts /dev/pts 2>/dev/null || mount -t devpts devpts /dev/pts
+mdev -s
+ln -sf /dev/pts/ptmx /dev/ptmx
+chmod 666 /dev/null /dev/zero /dev/urandom /dev/random /dev/tty 2>/dev/null || true
+mount -t tmpfs tmpfs /run
+mount -t tmpfs tmpfs /tmp
+
+LOG="/tmp/boot.log"
+log() {
+    echo "$*" >> "$LOG"
+    echo "<6>$*" > /dev/kmsg 2>/dev/null || true
+    if [ -w /tmpmnt/initramfs-boot.log ]; then
+        echo "$*" >> /tmpmnt/initramfs-boot.log
+    fi
+}
+
+start_usb_rndis() {
+    mount -t configfs none /sys/kernel/config 2>/dev/null || true
+    G="/sys/kernel/config/usb_gadget/g1"
+    if [ ! -d "$G" ]; then
+        mkdir -p "$G"
+        echo 0x18d1 > "$G/idVendor"
+        echo 0x4ee7 > "$G/idProduct"
+        mkdir -p "$G/strings/0x409"
+        echo "0123456789" > "$G/strings/0x409/serialnumber"
+        echo "Realme" > "$G/strings/0x409/manufacturer"
+        echo "RMP2102-UT" > "$G/strings/0x409/product"
+        mkdir -p "$G/configs/c.1/strings/0x409"
+        echo "RNDIS" > "$G/configs/c.1/strings/0x409/configuration"
+        mkdir -p "$G/functions/rndis.usb0"
+        echo "02:11:22:33:44:55" > "$G/functions/rndis.usb0/dev_addr" 2>/dev/null || true
+        echo "02:11:22:33:44:56" > "$G/functions/rndis.usb0/host_addr" 2>/dev/null || true
+        ln -sf "$G/functions/rndis.usb0" "$G/configs/c.1/"
+        UDC=$(ls /sys/class/udc | head -n 1)
+        [ -n "$UDC" ] && echo "$UDC" > "$G/UDC"
+    fi
+    sleep 1
+    IFACE=$(ls /sys/class/net | grep -E '^(usb|rndis)' | head -n 1 || true)
+    if [ -n "$IFACE" ]; then
+        ip link set "$IFACE" up
+        ip addr add 10.15.19.82/24 dev "$IFACE" 2>/dev/null || true
+    fi
+}
+
+emergency_shell() {
+    log "halium-initramfs: ERROR: $1"
+    start_usb_rndis
+    sync 2>/dev/null || true
+    /bin/busybox nc -ll -p 23 -e /bin/sh </dev/null >/dev/null 2>&1 &
+    exec /bin/sh
+}
+
+log "halium-initramfs: starting Ubuntu Touch Halium 13 on MT8786/mt6768"
+
+# Wait for eMMC super (mmcblk0p44) and userdata (mmcblk0p46)
+i=0
+while [ ! -b /dev/mmcblk0p44 ] || [ ! -b /dev/mmcblk0p46 ]; do
+    i=$((i + 1))
+    [ "$i" -gt 100 ] && emergency_shell "Timed out waiting for mmcblk0p44/mmcblk0p46"
+    sleep 0.1
+done
+log "halium-initramfs: eMMC block devices ready"
+
+# Populate /dev/block/* and by-name symlinks
+for uev in /sys/block/mmcblk0/mmcblk0p*/uevent; do
+    [ -f "$uev" ] || continue
+    devname=""
+    partname=""
+    while IFS='=' read -r k v; do
+        case "$k" in
+            DEVNAME) devname="$v" ;;
+            PARTNAME) partname="$v" ;;
+        esac
+    done < "$uev"
+    if [ -n "$devname" ]; then
+        ln -sf "/dev/$devname" "/dev/block/$devname"
+        if [ -n "$partname" ]; then
+            ln -sf "/dev/$devname" "/dev/block/by-name/$partname"
+            ln -sf "/dev/$devname" "/dev/block/platform/bootdevice/by-name/$partname"
+        fi
+    fi
+done
+
+# Map dynamic partitions from super (mmcblk0p44)
+/bin/dynparts /dev/mmcblk0p44 >> "$LOG" 2>&1 || emergency_shell "dynparts failed"
+log "halium-initramfs: dynparts complete"
+
+# Mount unencrypted userdata (ext4)
+mount -t ext4 -o rw,noatime /dev/mmcblk0p46 /tmpmnt >> "$LOG" 2>&1 || emergency_shell "Failed to mount userdata (mmcblk0p46)"
+cp "$LOG" /tmpmnt/initramfs-boot.log
+log "halium-initramfs: mounted userdata (mmcblk0p46)"
+
+# Loop-mount Ubuntu Touch rootfs (prefer ut-rootfs.img, fallback to rootfs.img)
+ROOT_IMG=""
+if [ -f /tmpmnt/ut-rootfs.img ]; then
+    ROOT_IMG="/tmpmnt/ut-rootfs.img"
+elif [ -f /tmpmnt/rootfs.img ]; then
+    ROOT_IMG="/tmpmnt/rootfs.img"
+else
+    emergency_shell "No ut-rootfs.img or rootfs.img found in /tmpmnt"
+fi
+
+mount -t ext4 -o loop,rw,noatime "$ROOT_IMG" /sysroot >> "$LOG" 2>&1 || emergency_shell "Failed to loop-mount $ROOT_IMG"
+log "halium-initramfs: loop-mounted $ROOT_IMG"
+
+# Bind-mount /userdata/home -> /sysroot/home for full userdata capacity (~45+ GB)
+if [ ! -d /tmpmnt/home/phablet ]; then
+    mkdir -p /tmpmnt/home
+    cp -a /sysroot/home/. /tmpmnt/home/
+fi
+mount -o bind /tmpmnt/home /sysroot/home
+
+# --- Apply Realme Pad (MT8786 / mt6768) Halium 13 fixes on every boot ---
+
+# 1. Keep rootfs rw
+echo '/dev/loop0 / ext4 rw,noatime 0 1' > /sysroot/etc/fstab
+
+# 2. Allow phablet to allocate gralloc4 ION buffers
+mkdir -p /sysroot/etc/udev/rules.d
+echo 'KERNEL=="ion", MODE="0666"' > /sysroot/etc/udev/rules.d/99-android-ion.rules
+
+# 3. Fix libinput touchpanel rejection (min == max on width/pressure)
+mkdir -p /sysroot/etc/libinput
+if grep -rq "AttrEventCode=-" /sysroot/usr/share/libinput/ 2>/dev/null; then
+    QUIRK_LINE="AttrEventCode=-ABS_MT_WIDTH_MAJOR;-ABS_MT_PRESSURE;"
+else
+    QUIRK_LINE="AttrEventCodeDisable=ABS_MT_WIDTH_MAJOR;ABS_MT_PRESSURE;"
+fi
+cat > /sysroot/etc/libinput/local-overrides.quirks << QEOF
+[Realme Pad Touchpanel]
+MatchName=touchpanel
+$QUIRK_LINE
+QEOF
+
+# 4. Tablet UI scaling & default landscape orientation (2000x1200)
+mkdir -p /sysroot/etc/ubuntu-touch-session.d
+cat > /sysroot/etc/ubuntu-touch-session.d/android.conf << 'SEOF'
+GRID_UNIT_PX=14
+QTWEBKIT_DPR=1.75
+NATIVE_ORIENTATION=landscape
+FORM_FACTOR=tablet
+SEOF
+mkdir -p /sysroot/etc/deviceinfo/devices
+cat > /sysroot/etc/deviceinfo/devices/RMP6768.yaml << 'DEOF'
+RMP6768:
+  Names:
+    - RMP6768
+    - RMP2102
+  PrettyName: Realme Pad
+  DeviceType: tablet
+  GridUnit: 14
+  SupportedOrientations:
+    - Portrait
+    - InvertedPortrait
+    - Landscape
+    - InvertedLandscape
+  PrimaryOrientation: Landscape
+  WebkitDpr: 1.75
+DEOF
+
+# 5. Mir/Lomiri compositor flags for non-VT 4.14 kernel
+if [ -f /sysroot/usr/share/ubuntu-touch-session/lsc-wrapper ]; then
+    sed -i 's/--console-provider=vt/--console-provider=none/g; s/--disable-overlays=false/--disable-overlays=true/g; s/--enable-num-framebuffers-quirk=true/--enable-num-framebuffers-quirk=false/g' /sysroot/usr/share/ubuntu-touch-session/lsc-wrapper
+fi
+
+# 6. EROFS support in mount-android-partitions
+if [ -f /sysroot/usr/libexec/lxc-android-config/mount-android-partitions ] && ! grep -q "erofs" /sysroot/usr/libexec/lxc-android-config/mount-android-partitions; then
+    sed -i 's|mount -o ro "\$vendor_part" /android/vendor|mount -t erofs -o ro "\$vendor_part" /android/vendor 2>/dev/null \|\| mount -o ro "\$vendor_part" /android/vendor|g; s|mount -o ro "\$odm_part" /android/odm|mount -t erofs -o ro "\$odm_part" /android/odm 2>/dev/null \|\| mount -o ro "\$odm_part" /android/odm|g' /sysroot/usr/libexec/lxc-android-config/mount-android-partitions
+fi
+
+# 7. LXC Android 13 container namespace/cap fixes
+if [ -f /sysroot/var/lib/lxc/android/config ]; then
+    sed -i 's/^lxc.namespace.keep = .*/lxc.namespace.keep = net user ipc/' /sysroot/var/lib/lxc/android/config
+    sed -i 's/^lxc.cap.drop = .*/lxc.cap.drop = mac_admin mac_override sys_boot/' /sysroot/var/lib/lxc/android/config
+    grep -q '^lxc.init.cmd' /sysroot/var/lib/lxc/android/config || echo 'lxc.init.cmd = /init' >> /sysroot/var/lib/lxc/android/config
+fi
+
+# 8. Fix 226/NAMESPACE systemd units on 4.14 without CONFIG_IPC_NS / CONFIG_USER_NS
+for svc in systemd-resolved systemd-hostnamed systemd-timesyncd upower biometryd update-machine-info-from-deviceinfo; do
+    mkdir -p "/sysroot/etc/systemd/system/${svc}.service.d"
+    cat > "/sysroot/etc/systemd/system/${svc}.service.d/no-namespace.conf" << 'NSEOF'
+[Service]
+PrivateDevices=no
+PrivateTmp=no
+PrivateUsers=no
+ProtectSystem=no
+ProtectHome=no
+ProtectKernelTunables=no
+ProtectKernelModules=no
+ProtectControlGroups=no
+RestrictNamespaces=no
+NSEOF
+done
+
+# 9. Boot straight to graphical.target (disable charger-target override) & ignore logind power key
+chmod -x /sysroot/lib/systemd/system-generators/lxc-android-config-charger-generator 2>/dev/null || true
+ln -sf /lib/systemd/system/graphical.target /sysroot/etc/systemd/system/default.target
+sed -i 's/^#*HandlePowerKey=.*/HandlePowerKey=ignore/' /sysroot/etc/systemd/logind.conf 2>/dev/null || true
+
+# 10. Mask repowerd (prevents stuck SetPowerMode(0)) & usb-moded (keeps USB RNDIS)
+ln -sf /dev/null /sysroot/etc/systemd/system/repowerd.service
+ln -sf /dev/null /sysroot/etc/systemd/system/usb-moded.service
+
+# 11. NetworkManager: manage only wlan0
+mkdir -p /sysroot/etc/NetworkManager/conf.d
+cat > /sysroot/etc/NetworkManager/conf.d/99-mtk-wifi.conf << 'NMEOF'
+[keyfile]
+unmanaged-devices=interface-name:ap0;interface-name:wlan1;interface-name:p2p-dev-*
+NMEOF
+
+# 12. MediaTek WMT Wi-Fi bringup service
+mkdir -p /sysroot/usr/local/sbin
+cat > /sysroot/usr/local/sbin/mtk-wifi.sh << 'WEOF'
+#!/bin/sh
+for i in $(seq 1 30); do
+    [ -f /sys/class/wmtWifi/wmtWifi/dev ] && break
+    sleep 1
+done
+if [ -f /sys/class/wmtWifi/wmtWifi/dev ]; then
+    IFS=: read -r maj min < /sys/class/wmtWifi/wmtWifi/dev
+    [ -c /dev/wmtWifi ] || mknod /dev/wmtWifi c "$maj" "$min"
+    chmod 0666 /dev/wmtWifi
+    echo 1 > /dev/wmtWifi || true
+fi
+WEOF
+chmod 755 /sysroot/usr/local/sbin/mtk-wifi.sh
+cat > /sysroot/etc/systemd/system/mtk-wifi.service << 'WSEOF'
+[Unit]
+Description=MediaTek WMT Wi-Fi Bringup
+After=lxc@android.service NetworkManager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/mtk-wifi.sh
+
+[Install]
+WantedBy=multi-user.target
+WSEOF
+mkdir -p /sysroot/etc/systemd/system/multi-user.target.wants
+ln -sf /etc/systemd/system/mtk-wifi.service /sysroot/etc/systemd/system/multi-user.target.wants/mtk-wifi.service
+
+# 13. Initial backlight + power-button backlight toggle service
+cat > /sysroot/etc/systemd/system/backlight-on.service << 'BLEOF'
+[Unit]
+Description=Set initial LCD backlight after LightDM/HWC2 starts
+After=lightdm.service
+
+[Service]
+Type=oneshot
+ExecStartPre=/bin/sleep 5
+ExecStart=/bin/sh -c 'echo 2500 > /sys/class/leds/lcd-backlight/brightness || true'
+
+[Install]
+WantedBy=graphical.target
+BLEOF
+
+cat > /sysroot/usr/local/sbin/power-button-toggle.py << 'PBEOF'
+#!/usr/bin/env python3
+import glob, os, struct, time
+
+BL_PATH = '/sys/class/leds/lcd-backlight/brightness'
+EV_KEY = 1
+KEY_POWER = 116
+FMT = 'llHHI'
+SZ = struct.calcsize(FMT)
+
+def find_kpd():
+    for p in sorted(glob.glob('/sys/class/input/event*/device/name')):
+        try:
+            if open(p).read().strip() == 'mtk-kpd':
+                ev = os.path.basename(os.path.dirname(os.path.dirname(p)))
+                return '/dev/input/' + ev
+        except Exception:
+            pass
+    return '/dev/input/event2'
+
+dev = find_kpd()
+while True:
+    try:
+        with open(dev, 'rb') as f:
+            while True:
+                data = f.read(SZ)
+                if not data or len(data) < SZ:
+                    time.sleep(0.1)
+                    continue
+                _, _, etype, code, val = struct.unpack(FMT, data)
+                if etype == EV_KEY and code == KEY_POWER and val == 1:
+                    try:
+                        cur = int(open(BL_PATH).read().strip())
+                    except Exception:
+                        cur = 2500
+                    with open(BL_PATH, 'w') as bf:
+                        bf.write('0' if cur > 0 else '2500')
+    except Exception:
+        time.sleep(1)
+PBEOF
+chmod 755 /sysroot/usr/local/sbin/power-button-toggle.py
+cat > /sysroot/etc/systemd/system/power-button.service << 'PBSEOF'
+[Unit]
+Description=Power button backlight toggle (mtk-kpd)
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/sbin/power-button-toggle.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=graphical.target
+PBSEOF
+mkdir -p /sysroot/etc/systemd/system/graphical.target.wants
+ln -sf /etc/systemd/system/backlight-on.service /sysroot/etc/systemd/system/graphical.target.wants/backlight-on.service
+ln -sf /etc/systemd/system/power-button.service /sysroot/etc/systemd/system/graphical.target.wants/power-button.service
+
+# 14. Ensure SSH is enabled and host key is installed
+rm -f /sysroot/usr/lib/systemd/system/ssh.service.d/usb-moded-ssh.conf
+ln -sf /lib/systemd/system/ssh.service /sysroot/etc/systemd/system/multi-user.target.wants/ssh.service
+mkdir -p /sysroot/root/.ssh /sysroot/home/phablet/.ssh
+echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGmqOlP6wS8bTd/JiP4Cq2V745DmnVRHQMqkn+pJjC10 vansh@vansh-ThinkCentre-M720q" > /sysroot/root/.ssh/authorized_keys
+echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGmqOlP6wS8bTd/JiP4Cq2V745DmnVRHQMqkn+pJjC10 vansh@vansh-ThinkCentre-M720q" > /sysroot/home/phablet/.ssh/authorized_keys
+chmod 700 /sysroot/root/.ssh /sysroot/home/phablet/.ssh
+chmod 600 /sysroot/root/.ssh/authorized_keys /sysroot/home/phablet/.ssh/authorized_keys
+chown -R 32011:32011 /sysroot/home/phablet/.ssh 2>/dev/null || true
+
+# 15. Configure oFono binder plugin for MediaTek IRadio HAL (LTE/SIM)
+if [ -d /sysroot/etc/ofono ]; then
+    cat > /sysroot/etc/ofono/binder.conf << 'OEOF'
+[Settings]
+DefaultDataSim=auto
+
+[slot1]
+path = /ril_0
+
+[slot2]
+path = /ril_1
+OEOF
+    mkdir -p /sysroot/etc/systemd/system/ofono.service.d
+    cat > /sysroot/etc/systemd/system/ofono.service.d/zz-binder.conf << 'OSEOF'
+[Unit]
+After=lxc@android.service
+
+[Service]
+Environment="OFONO_SYSTEM_APNDB_PATH=/usr/share/lineageos-apndb/apns-conf.xml"
+ExecStartPre=/bin/sh -c 'i=0; while [ $i -lt 30 ]; do lxc-attach -n android -- lshal 2>/dev/null | grep -q "IRadio/slot1" && exit 0; i=$((i+1)); sleep 1; done; exit 0'
+ExecStart=
+ExecStart=/usr/sbin/ofonod -P stktest,sap,udev,dun,smart,hfp,hfp_bluez5,provision,ril --nodetach
+OSEOF
+fi
+
+# Keep userdata visible inside Ubuntu Touch rootfs
+mkdir -p /sysroot/userdata
+mount --move /tmpmnt /sysroot/userdata
+
+# Start USB RNDIS before switch_root
+start_usb_rndis
+
+# Move virtual filesystems to new root
+mkdir -p /sysroot/dev /sysroot/proc /sysroot/sys /sysroot/run
+mount --move /dev /sysroot/dev
+mount --move /proc /sysroot/proc
+mount --move /sys /sysroot/sys
+mount --move /run /sysroot/run
+
+log "halium-initramfs: switching root to /sbin/init"
+cp "$LOG" /sysroot/userdata/initramfs-boot.log 2>/dev/null || true
+sync
+exec /bin/busybox switch_root /sysroot /sbin/init

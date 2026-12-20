@@ -1,0 +1,20 @@
+boot magic: ANDROID!
+kernel_size: 18862040
+kernel load address: 0x40080000
+ramdisk size: 1578715
+ramdisk load address: 0x47c80000
+second bootloader size: 0
+second bootloader load address: 0x00000000
+kernel tags load address: 0x4bc80000
+page size: 2048
+os version: 13.0.0
+os patch level: 2023-04
+boot image header version: 2
+product name: 
+command line args: bootopt=64S3,32N2,64N2 androidboot.init_fatal_reboot_target=recovery buildvariant=userdebug
+additional command line args: 
+recovery dtbo size: 0
+recovery dtbo offset: 0x0000000000000000
+boot header size: 1660
+dtb size: 586589
+dtb address: 0x000000004bc80000
