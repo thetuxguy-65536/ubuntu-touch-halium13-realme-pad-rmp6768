@@ -321,6 +321,24 @@ chmod 700 /sysroot/root/.ssh /sysroot/home/phablet/.ssh
 chmod 600 /sysroot/root/.ssh/authorized_keys /sysroot/home/phablet/.ssh/authorized_keys
 chown -R 32011:32011 /sysroot/home/phablet/.ssh 2>/dev/null || true
 
+# 16. Auto-expand userdata (mmcblk0p46) on first boot (for fastboot userdata.img installs)
+cat > /sysroot/etc/systemd/system/resize-userdata.service << 'RSEOF'
+[Unit]
+Description=Expand userdata ext4 filesystem to full partition size
+DefaultDependencies=no
+After=local-fs.target
+Before=sysinit.target
+
+[Service]
+Type=oneshot
+ExecStart=/sbin/resize2fs /dev/mmcblk0p46
+
+[Install]
+WantedBy=local-fs.target
+RSEOF
+mkdir -p /sysroot/etc/systemd/system/local-fs.target.wants
+ln -sf /etc/systemd/system/resize-userdata.service /sysroot/etc/systemd/system/local-fs.target.wants/resize-userdata.service
+
 # 15. Configure oFono binder plugin for MediaTek IRadio HAL (LTE/SIM)
 if [ -d /sysroot/etc/ofono ]; then
     cat > /sysroot/etc/ofono/binder.conf << 'OEOF'
