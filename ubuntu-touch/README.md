@@ -4,7 +4,7 @@ Working Ubuntu Touch **24.04 Noble** (`24.04-1.x`) and **20.04 Focal** port on t
 
 ## Hardware & Base
 - **SoC:** MediaTek Helio G80 (`mt8786` / `mt6768`)
-- **Kernel & Vendor Base:** Neil Chetty's LineageOS 20 (Android 13) `4.14` ([Realme-Pad-Dev/android_kernel_realme_RMP6768](https://github.com/Realme-Pad-Dev/android_kernel_realme_RMP6768)), with UT defconfig additions in [thetuxguy-65536/android_kernel_realme_RMP6768](https://github.com/thetuxguy-65536/android_kernel_realme_RMP6768) (`CONFIG_CGROUP_PIDS`, `CONFIG_DEVTMPFS`, `CONFIG_USER_NS`, `CONFIG_IPC_NS`, `CONFIG_SYSVIPC`, `CONFIG_POSIX_MQUEUE`, `CONFIG_BT_HCIVHCI`, `CONFIG_RFKILL`, `CONFIG_BT_RFCOMM`, `CONFIG_BT_BNEP`, `CONFIG_BT_HIDP`; Boot Header v2, `gzip` kernel, `dtb`)
+- **Kernel & Vendor Base:** Neil Chetty's LineageOS 20 (Android 13) `4.14` ([Realme-Pad-Dev/android_kernel_realme_RMP6768](https://github.com/Realme-Pad-Dev/android_kernel_realme_RMP6768)), with UT defconfig and `hci_core.c` additions in this repository (`CONFIG_CGROUP_PIDS`, `CONFIG_DEVTMPFS`, `CONFIG_USER_NS`, `CONFIG_IPC_NS`, `CONFIG_SYSVIPC`, `CONFIG_POSIX_MQUEUE`, `CONFIG_BT_HCIVHCI`, `CONFIG_RFKILL`, `CONFIG_BT_RFCOMM`, `CONFIG_BT_BNEP`, `CONFIG_BT_HIDP`; Boot Header v2, `gzip` kernel, `dtb`)
 - **Display:** `1200x2000` DSI (`Mali-G52 MC2`, `allocator@4.0-service-mediatek`, `composer@2.1-service`)
 - **Dynamic Partitions (`super`):** `system`, `vendor` (`erofs`), `product`, `odm` (`erofs`), `system_ext`
 
@@ -36,6 +36,6 @@ Working Ubuntu Touch **24.04 Noble** (`24.04-1.x`) and **20.04 Focal** port on t
 - `notes/` — Device `boot-header.txt`, `halium13-graphics.txt`, and `block-layout.txt`
 
 ## Credits & Contributors
-- **Neil Chetty (`neilchetty`) & Realme-Pad-Dev** — LineageOS 20 (Android 13) ROM, vendor, and `4.14` kernel ([android_kernel_realme_RMP6768](https://github.com/Realme-Pad-Dev/android_kernel_realme_RMP6768); UT defconfig fork: [thetuxguy-65536/android_kernel_realme_RMP6768](https://github.com/thetuxguy-65536/android_kernel_realme_RMP6768)) for Realme Pad (`RMP6768` / `RMP2102`)
+- **Neil Chetty (`neilchetty`) & Realme-Pad-Dev** — LineageOS 20 (Android 13) ROM, vendor, and `4.14` kernel ([android_kernel_realme_RMP6768](https://github.com/Realme-Pad-Dev/android_kernel_realme_RMP6768)) for Realme Pad (`RMP6768` / `RMP2102`)
 - **UBports & Halium Project** — Ubuntu Touch 24.04 Noble / 20.04 Focal rootfs and Halium 13.0 generic `arm64` GSI/adaptation
 - **thetuxguy-65536** — Halium 13 initramfs (`dynparts`), Lomiri/Mir/touch/Bluetooth/LTE/backlight/Wi-Fi bring-up, and recovery package
