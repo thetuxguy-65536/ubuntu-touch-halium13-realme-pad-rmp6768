@@ -13,6 +13,8 @@
 
 Use this if you are on **Stock Realme UI** (with an unlocked bootloader) and want to flash everything in one step from `fastboot`, without needing a custom recovery first.
 
+> **Important:** Extract the zip and run `flash-all.sh` / `flash-all.bat` — **do not** use `fastboot update <zip>` (AOSP `fastboot update` does not support `super.img`).
+
 1. Download **`ubuntu-touch-24.04-halium13-rmp6768-fastboot.zip`** (or `20.04`) from Releases and extract it.
 2. Boot the tablet into **Bootloader (`fastboot`)** mode:
    - From Android/recovery: `adb reboot bootloader`

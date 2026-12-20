@@ -137,10 +137,11 @@ adb reboot
 ```
 
 ### Option B: Fastboot (works from Stock or LineageOS)
-Extract `ubuntu-touch-24.04-halium13-rmp6768-fastboot.zip` and run in bootloader mode:
+Extract `ubuntu-touch-24.04-halium13-rmp6768-fastboot.zip` and run in bootloader mode (**do not** use `fastboot update <zip>`):
 ```bash
 sh flash-all.sh
 ```
+*(On Windows, run `flash-all.bat`.)*
 
 ### Option C: Updating `boot.img` only
 ```bash
