@@ -2,7 +2,7 @@
 
 Working Ubuntu Touch **24.04 Noble** (`24.04-1.x`) and **20.04 Focal** port on top of **Neil Chetty's LineageOS 20 (Android 13)** (`4.14` kernel, VNDK 33, `gralloc4`, `hwcomposer.mt6768.so`) for **Realme Pad (`RMP2102` / `RMP6768`, `mt8786` / `mt6768`)**.
 
-See [BUILD.md](BUILD.md) for full instructions on building the kernel, `halium-boot.img`, recovery package, and `fastboot` package.
+See [BUILD.md](../BUILD.md) for full instructions on building the kernel, `halium-boot.img`, recovery package, and `fastboot` package.
 
 ## Hardware & Base
 - **SoC:** MediaTek Helio G80 (`mt8786` / `mt6768`)
