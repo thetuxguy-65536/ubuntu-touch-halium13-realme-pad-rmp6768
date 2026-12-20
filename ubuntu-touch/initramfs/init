@@ -252,7 +252,6 @@ cat > /sysroot/usr/local/sbin/power-button-toggle.py << 'PBEOF'
 import glob, os, struct, subprocess, time
 
 BL_PATH = '/sys/class/leds/lcd-backlight/brightness'
-FB_BLANK = '/sys/class/graphics/fb0/blank'
 EV_KEY = 1
 KEY_POWER = 116
 FMT = 'llHHI'
@@ -267,13 +266,6 @@ def find_kpd():
         except Exception:
             pass
     return '/dev/input/event2'
-
-def set_fb_blank(val):
-    try:
-        with open(FB_BLANK, 'w') as fb:
-            fb.write(str(val))
-    except Exception:
-        pass
 
 dev = find_kpd()
 while True:
@@ -294,9 +286,7 @@ while True:
                         subprocess.Popen(['loginctl', 'lock-sessions'])
                         with open(BL_PATH, 'w') as bf:
                             bf.write('0')
-                        set_fb_blank(4)
                     else:
-                        set_fb_blank(0)
                         with open(BL_PATH, 'w') as bf:
                             bf.write('2500')
     except Exception:
