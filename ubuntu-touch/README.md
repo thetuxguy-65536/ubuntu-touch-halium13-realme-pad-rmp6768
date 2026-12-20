@@ -28,6 +28,15 @@ See [Install from binary](../Install%20from%20binary.md) to flash prebuilt relea
 15. `backlight-on.service` & `power-button.service` (`mtk-kpd` `KEY_POWER` toggles `/sys/class/leds/lcd-backlight/brightness`).
 16. USB RNDIS (`10.15.19.82/24`, `usb-moded` masked) + `ssh.service` enabled.
 
+## Known Quirks & Important Notes
+1. **Power button freeze:** Pressing the power button multiple times in quick succession can cause touch to stop responding and the screen to stop refreshing. **Fix:** force reboot and avoid spamming the power key.
+2. **Rapid orientation changes:** Messing around with screen orientation too much can trigger the same touch/screen-refresh freeze as #1. **Fix:** force reboot.
+3. **VoLTE:** VoLTE is unsupported (a global Halium/Ubuntu Touch limitation and experimental at best — do not expect it to work).
+4. **`fastboot update`:** `fastboot update <zip>` will **not** work in either bootloader mode or `fastbootd`. Always extract the fastboot package and run `flash-all.sh` / `flash-all.bat`.
+5. **Stock firmware / Halium 11:** Do not expect a working port to Halium 11 on stock Realme UI firmware — it is untested, unsupported (`thetuxguy-65536` provides no guarantee), and will likely be much more buggy.
+6. **UBports OTAs:** System OTAs are untested; try at your own risk. It is recommended to rely on updates from this repository instead.
+7. **Updating an existing UT install:** If an update rolls out in this repository and you already have Ubuntu Touch installed, **do not flash any full recovery/fastboot package** (it will wipe `userdata`). Simply flash the updated `halium-boot.img` via `fastboot` in bootloader mode (`fastboot flash boot halium-boot.img && fastboot reboot`).
+
 ## Repository Layout
 - `initramfs/src/dynparts.c` — Dynamic partition mapper for `super`
 - `initramfs/init` — Halium 13 initramfs `init` + automatic rootfs patcher
