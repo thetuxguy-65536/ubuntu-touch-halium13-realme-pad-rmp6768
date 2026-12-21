@@ -37,6 +37,7 @@ See [Install from binary](Install%20from%20binary.md) to flash prebuilt releases
 6. **UBports OTAs:** System OTAs are untested; try at your own risk. It is recommended to rely on updates from this repository instead.
 7. **Updating an existing UT install:** If an update rolls out in this repository and you already have Ubuntu Touch installed, **do not flash any full recovery/fastboot package** (it will wipe `userdata`). Simply flash the updated `halium-boot.img` via `fastboot` in bootloader mode (`fastboot flash boot halium-boot.img && fastboot reboot`).
 8. **Lomiri Restart works:** Surprising to many, hitting **Restart** in the Lomiri power options menu actually works — no need to rely on `sudo reboot` like many other ports!
+9. **First-boot language setup freeze:** During setup, choose the language as soon as possible — a bug makes the screen freeze if you wait too long. If it freezes, force reboot and choose the language first.
 
 ## Repository Layout
 - `initramfs/src/dynparts.c` — Dynamic partition mapper for `super`
