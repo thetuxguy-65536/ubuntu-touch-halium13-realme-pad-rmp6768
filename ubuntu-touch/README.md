@@ -33,7 +33,7 @@ See [Install from binary](../Install%20from%20binary.md) to flash prebuilt relea
 2. **Rapid orientation changes:** Messing around with screen orientation too much can trigger the same touch/screen-refresh freeze as #1. **Fix:** force reboot.
 3. **VoLTE:** VoLTE is unsupported (a global Halium/Ubuntu Touch limitation and experimental at best — do not expect it to work).
 4. **`fastboot update`:** `fastboot update <zip>` will **not** work in either bootloader mode or `fastbootd`. Always extract the fastboot package and run `flash-all.sh` / `flash-all.bat`.
-5. **Stock firmware / Halium 11:** Do not expect a working port to Halium 11 on stock Realme UI firmware — it is untested, unsupported (`thetuxguy-65536` provides no guarantee), and will likely be much more buggy.
+5. **Stock firmware / Halium 11:** Do not expect a working port to Halium 11 on stock Realme UI firmware — it is untested, unsupported (no guarantee from Me), and will likely be much more buggy.
 6. **UBports OTAs:** System OTAs are untested; try at your own risk. It is recommended to rely on updates from this repository instead.
 7. **Updating an existing UT install:** If an update rolls out in this repository and you already have Ubuntu Touch installed, **do not flash any full recovery/fastboot package** (it will wipe `userdata`). Simply flash the updated `halium-boot.img` via `fastboot` in bootloader mode (`fastboot flash boot halium-boot.img && fastboot reboot`).
 8. **Lomiri Restart works:** Surprising to many, hitting **Restart** in the Lomiri power options menu actually works — no need to rely on `sudo reboot` like many other ports!
@@ -50,7 +50,7 @@ See [Install from binary](../Install%20from%20binary.md) to flash prebuilt relea
 ## Credits & Contributors
 - **Neil Chetty (`neilchetty`) & Realme-Pad-Dev** — LineageOS 20 (Android 13) ROM, vendor, and `4.14` kernel ([android_kernel_realme_RMP6768](https://github.com/Realme-Pad-Dev/android_kernel_realme_RMP6768)) for Realme Pad (`RMP6768` / `RMP2102`)
 - **UBports & Halium Project** — Ubuntu Touch 24.04 Noble rootfs and Halium 13.0 generic `arm64` GSI/adaptation
-- **thetuxguy-65536** — Halium 13 initramfs (`dynparts`), Lomiri/Mir/touch/Bluetooth/LTE/backlight/Wi-Fi bring-up, and recovery package
+- **Me** — Halium 13 initramfs (`dynparts`), Lomiri/Mir/touch/Bluetooth/LTE/backlight/Wi-Fi bring-up, and recovery package
 
 ## Licenses & Source Correspondence (GPLv2)
 - **Linux `4.14` Kernel ([COPYING](../COPYING), GPLv2):** Complete corresponding source code (including `RMP6768_defconfig`, `net/bluetooth/hci_core.c`, and MediaTek `drivers/` Makefiles) is hosted in this repository.
