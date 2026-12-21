@@ -1,6 +1,6 @@
-# Ubuntu Touch 24.04 Noble / 20.04 Focal (Halium 13) for Realme Pad (RMP2102 / RMP6768 / MT8786)
+# Ubuntu Touch 24.04 Noble (Halium 13) for Realme Pad (RMP2102 / RMP6768 / MT8786)
 
-Working Ubuntu Touch **24.04 Noble** (`24.04-1.x`) and **20.04 Focal** port on top of **Neil Chetty's LineageOS 20 (Android 13)** (`4.14` kernel, VNDK 33, `gralloc4`, `hwcomposer.mt6768.so`) for **Realme Pad (`RMP2102` / `RMP6768`, `mt8786` / `mt6768`)**.
+Working Ubuntu Touch **24.04 Noble** (`24.04-1.x`) port on top of **Neil Chetty's LineageOS 20 (Android 13)** (`4.14` kernel, VNDK 33, `gralloc4`, `hwcomposer.mt6768.so`) for **Realme Pad (`RMP2102` / `RMP6768`, `mt8786` / `mt6768`)**.
 
 See [Install from binary](Install%20from%20binary.md) to flash prebuilt releases (fastboot or custom recovery), or [BUILD.md](BUILD.md) for full instructions on building the kernel, `halium-boot.img`, recovery package, and `fastboot` package.
 
@@ -18,7 +18,7 @@ See [Install from binary](Install%20from%20binary.md) to flash prebuilt releases
 5. `no-namespace.conf` systemd drop-ins for `226/NAMESPACE` units (`systemd-resolved`, `systemd-hostnamed`, `systemd-timesyncd`, `upower`, `biometryd`, `update-machine-info-from-deviceinfo`).
 6. `lomiri-system-compositor`: `--console-provider=none --disable-overlays=true --enable-num-framebuffers-quirk=false`.
 7. `/dev/ion` `0666` udev rule (`99-android-ion.rules`) for `phablet` `gralloc4` buffer allocation.
-8. `libinput` quirks (`/etc/libinput/local-overrides.quirks`) disabling `ABS_MT_WIDTH_MAJOR` and `ABS_MT_PRESSURE` on `touchpanel` (auto-detects `AttrEventCode=-` for `libinput` 1.25+ on 24.04 or `AttrEventCodeDisable=` for 20.04).
+8. `libinput` quirks (`/etc/libinput/local-overrides.quirks`) disabling `ABS_MT_WIDTH_MAJOR` and `ABS_MT_PRESSURE` on `touchpanel` (`AttrEventCode=-` for `libinput` 1.25+ on 24.04).
 9. Tablet UI scaling (`GRID_UNIT_PX=14`, `QTWEBKIT_DPR=1.75`, `FORM_FACTOR=tablet`).
 10. `graphical.target` default (`lxc-android-config-charger-generator` disabled) + `HandlePowerKey=ignore` + `repowerd` masked.
 11. `mtk-wifi.service` (`/dev/wmtWifi` + `NetworkManager` `wlan0`-only config).
@@ -43,18 +43,18 @@ See [Install from binary](Install%20from%20binary.md) to flash prebuilt releases
 - `initramfs/init` — Halium 13 initramfs `init` + automatic rootfs patcher
 - `initramfs/pack-boot-v2.py` — Android boot image v2 packer
 - `scripts/build-ut-2404-rootfs.sh` — Builds `ut-24.04-rootfs.img` and packs the flashable recovery package (`ubuntu-touch-24.04-halium13-rmp6768-recovery.zip`)
-- `scripts/build-ut-rootfs.sh` — Builds 20.04 Focal `ut-rootfs.img`
+- `scripts/build-ut-2404-fastboot.sh` — Builds the flashable fastboot package (`ubuntu-touch-24.04-halium13-rmp6768-fastboot.zip`)
 - `recovery-package/` — Flashable custom recovery zip `META-INF` (`update-binary`, compatible with TWRP, OrangeFox, PitchBlack, and other custom recoveries)
 - `notes/` — Device `boot-header.txt`, `halium13-graphics.txt`, and `block-layout.txt`
 
 ## Credits & Contributors
 - **Neil Chetty (`neilchetty`) & Realme-Pad-Dev** — LineageOS 20 (Android 13) ROM, vendor, and `4.14` kernel ([android_kernel_realme_RMP6768](https://github.com/Realme-Pad-Dev/android_kernel_realme_RMP6768)) for Realme Pad (`RMP6768` / `RMP2102`)
-- **UBports & Halium Project** — Ubuntu Touch 24.04 Noble / 20.04 Focal rootfs and Halium 13.0 generic `arm64` GSI/adaptation
+- **UBports & Halium Project** — Ubuntu Touch 24.04 Noble rootfs and Halium 13.0 generic `arm64` GSI/adaptation
 - **thetuxguy-65536** — Halium 13 initramfs (`dynparts`), Lomiri/Mir/touch/Bluetooth/LTE/backlight/Wi-Fi bring-up, and recovery package
 
 ## Licenses & Source Correspondence (GPLv2)
 - **Linux `4.14` Kernel ([COPYING](COPYING), GPLv2):** Complete corresponding source code (including `RMP6768_defconfig`, `net/bluetooth/hci_core.c`, and MediaTek `drivers/` Makefiles) is hosted in this repository.
 - **Initramfs (`dynparts.c` & `init`):** Included in full source form under `ubuntu-touch/initramfs/`.
 - **BusyBox (`v1.38.0`, Ubuntu `1:1.38.0-3ubuntu5`, GPLv2):** Bundled static binary in `halium-boot.img`; corresponding source is available from Ubuntu (`apt-get source busybox-static` / [launchpad.net/ubuntu/+source/busybox](https://launchpad.net/ubuntu/+source/busybox)).
-- **Ubuntu Touch Rootfs & Halium 13:** Built from [UBports CI](https://ci.ubports.com/) (`24.04-1.x` / `20.04`) and [Halium Project](https://github.com/Halium).
+- **Ubuntu Touch Rootfs & Halium 13:** Built from [UBports CI](https://ci.ubports.com/) (`24.04-1.x`) and [Halium Project](https://github.com/Halium).
 - **LineageOS 20 (`RMP6768`) Base (`super.img`, `dtbo.img`, `vbmeta*.img`):** Sourced from Neil Chetty's LineageOS 20 build ([Realme-Pad-Dev](https://github.com/Realme-Pad-Dev)).
