@@ -5,7 +5,7 @@
 ## Prerequisites
 - **Unlocked bootloader** on Realme Pad (`RMP2102` / `RMP6768`)
 - `adb` and `fastboot` installed on your PC
-- Release files from the [20261220 Release](https://github.com/thetuxguy-65536/ubuntu-touch-halium13-realme-pad-rmp6768/releases/tag/20261220) (choose **24.04 Noble** or **20.04 Focal**)
+- Release files from the [20261220 Release](https://github.com/thetuxguy-65536/ubuntu-touch-halium13-realme-pad-rmp6768/releases/tag/20261220) (Ubuntu Touch **24.04 Noble**)
 
 ---
 
@@ -15,7 +15,7 @@ Use this if you are on **Stock Realme UI** (with an unlocked bootloader) and wan
 
 > **Important:** Extract the zip and run `flash-all.sh` / `flash-all.bat` — **do not** use `fastboot update <zip>` (AOSP `fastboot update` does not support `super.img`).
 
-1. Download **`ubuntu-touch-24.04-halium13-rmp6768-fastboot.zip`** (or `20.04`) from Releases and extract it.
+1. Download **`ubuntu-touch-24.04-halium13-rmp6768-fastboot.zip`** from Releases and extract it.
 2. Boot the tablet into **Bootloader (`fastboot`)** mode:
    - From Android/recovery: `adb reboot bootloader`
    - Or power off and hold **Volume Down + Power** until fastboot appears.
@@ -45,7 +45,7 @@ Use this if you prefer flashing through a custom recovery (**TWRP**, **OrangeFox
 3. Reboot back into **Recovery**.
 
 ### Step 2: Flash Ubuntu Touch Recovery Package
-1. Download **`ubuntu-touch-24.04-halium13-rmp6768-recovery.zip`** (or `20.04`) from Releases.
+1. Download **`ubuntu-touch-24.04-halium13-rmp6768-recovery.zip`** from Releases.
 2. Flash it in recovery:
    - Either copy it to the device / SD card and select **Install** in recovery, **or** run via ADB:
      ```bash
