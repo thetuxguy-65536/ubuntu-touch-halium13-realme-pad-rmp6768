@@ -190,9 +190,10 @@ chmod -x /sysroot/lib/systemd/system-generators/lxc-android-config-charger-gener
 ln -sf /lib/systemd/system/graphical.target /sysroot/etc/systemd/system/default.target
 sed -i 's/^#*HandlePowerKey=.*/HandlePowerKey=ignore/' /sysroot/etc/systemd/logind.conf 2>/dev/null || true
 
-# 10. Mask repowerd (prevents stuck SetPowerMode(0)) & usb-moded (keeps USB RNDIS)
+# 10. Mask repowerd (prevents stuck SetPowerMode(0)); unmask usb-moded so ADB / Developer Mode work
 ln -sf /dev/null /sysroot/etc/systemd/system/repowerd.service
-ln -sf /dev/null /sysroot/etc/systemd/system/usb-moded.service
+rm -f /sysroot/etc/systemd/system/usb-moded.service
+rm -f /sysroot/etc/systemd/system/multi-user.target.wants/usb-rndis.service
 
 # 11. NetworkManager: manage only wlan0
 mkdir -p /sysroot/etc/NetworkManager/conf.d
