@@ -1,6 +1,6 @@
 # Ubuntu Touch 24.04 Noble (Halium 13) for Realme Pad (RMP2102 / RMP6768 / MT8786)
 
-Working Ubuntu Touch **24.04 Noble** (`24.04-1.x`) port on top of **Neil Chetty's LineageOS 20 (Android 13)** (`4.14` kernel, VNDK 33, `gralloc4`, `hwcomposer.mt6768.so`) for **Realme Pad (`RMP2102` / `RMP6768`, `mt8786` / `mt6768`)**.
+Working Ubuntu Touch **24.04 Noble** (`24.04-2.x`) port on top of **Neil Chetty's LineageOS 20 (Android 13)** (`4.14` kernel, VNDK 33, `gralloc4`, `hwcomposer.mt6768.so`) for **Realme Pad (`RMP2102` / `RMP6768`, `mt8786` / `mt6768`)**.
 
 See [Install from binary](Install%20from%20binary.md) to flash prebuilt releases (fastboot or custom recovery), or [BUILD.md](BUILD.md) for full instructions on building the kernel, `halium-boot.img`, recovery package, and `fastboot` package.
 
