@@ -3,10 +3,10 @@ set -euo pipefail
 
 WORK="/home/vansh/arch-tablet/ubuntu-touch"
 ROM_ZIP="${1:-/home/vansh/Downloads/lineage-20.0-20230417-UNOFFICIAL-RMP6768-recovery-signed.zip}"
-ROOTFS_IMG="$WORK/ut-24.04-rootfs.img"
+ROOTFS_IMG="${2:-$WORK/ut-24.04-rootfs.img}"
 BOOT_IMG="/home/vansh/arch-tablet/halium-boot.img"
 STAGE="$WORK/fastboot-stage"
-OUT_ZIP="$WORK/ubuntu-touch-24.04-halium13-rmp6768-fastboot.zip"
+OUT_ZIP="${3:-$WORK/ubuntu-touch-24.04-halium13-rmp6768-fastboot.zip}"
 
 for f in "$ROM_ZIP" "$ROOTFS_IMG" "$BOOT_IMG"; do
     [ -f "$f" ] || { echo "Missing required file: $f"; exit 1; }
@@ -145,7 +145,7 @@ rm -f "$STAGE/userdata_raw.img" "$STAGE/ud/ut-rootfs.img"
 
 echo "[5/5] Writing fastboot scripts & packing $OUT_ZIP..."
 cat > "$STAGE/pkg/android-info.txt" << 'EOF'
-require board=RMP6768
+require board=oppo8786
 EOF
 
 cat > "$STAGE/pkg/flash-all.sh" << 'EOF'
@@ -177,7 +177,7 @@ fastboot reboot
 EOF
 
 rm -f "$OUT_ZIP"
-(cd "$STAGE/pkg" && zip -1 -r "$OUT_ZIP" .)
+(cd "$STAGE/pkg" && zip -9 -r "$OUT_ZIP" .)
 rm -rf "$STAGE"
 
 echo "Done! Fastboot package ready: $OUT_ZIP"
