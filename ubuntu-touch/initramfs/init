@@ -365,6 +365,28 @@ ExecStart=/usr/sbin/ofonod -P stktest,sap,udev,dun,smart,hfp,hfp_bluez5,provisio
 OSEOF
 fi
 
+# 17. Waydroid support: mount /dev/binderfs and store images on /userdata/waydroid
+mkdir -p /tmpmnt/waydroid
+if [ ! -L /sysroot/var/lib/waydroid ] && [ ! -d /sysroot/var/lib/waydroid ]; then
+    ln -sf /userdata/waydroid /sysroot/var/lib/waydroid
+fi
+cat > /sysroot/etc/systemd/system/dev-binderfs.mount << 'BFEOF'
+[Unit]
+Description=Android Binderfs Filesystem
+DefaultDependencies=no
+Before=local-fs.target
+
+[Mount]
+What=binder
+Where=/dev/binderfs
+Type=binder
+
+[Install]
+WantedBy=local-fs.target
+BFEOF
+mkdir -p /sysroot/etc/systemd/system/local-fs.target.wants
+ln -sf /etc/systemd/system/dev-binderfs.mount /sysroot/etc/systemd/system/local-fs.target.wants/dev-binderfs.mount
+
 # Keep userdata visible inside Ubuntu Touch rootfs
 mkdir -p /sysroot/userdata
 mount --move /tmpmnt /sysroot/userdata
