@@ -34,25 +34,19 @@ rm -rf "$WORK/halium13-extract"
 echo "[4/6] Applying Halium 13 / 4.14 daemon, SSH, password-wizard, and USB RNDIS fixes..."
 mkdir -p "$MNT/userdata" "$MNT/android" "$MNT/var/lib/android-data"
 
-# Ensure SSH is enabled on boot with key + password auth
+# Restrict SSH to USB RNDIS (10.15.19.82) without root login
 ln -sf /lib/systemd/system/ssh.service "$MNT/etc/systemd/system/multi-user.target.wants/ssh.service"
 rm -f "$MNT/etc/systemd/system/multi-user.target.wants/lxc-android-config-disable-ssh-socket.service"
-sed -i 's/^#*PasswordAuthentication.*/PasswordAuthentication yes/' "$MNT/etc/ssh/sshd_config"
-sed -i 's/^#*PermitRootLogin.*/PermitRootLogin yes/' "$MNT/etc/ssh/sshd_config"
-if [ -f /home/vansh/.ssh/id_ed25519.pub ]; then
-    mkdir -p "$MNT/root/.ssh" "$MNT/home/phablet/.ssh"
-    cp /home/vansh/.ssh/id_ed25519.pub "$MNT/root/.ssh/authorized_keys"
-    cp /home/vansh/.ssh/id_ed25519.pub "$MNT/home/phablet/.ssh/authorized_keys"
-    chmod 700 "$MNT/root/.ssh" "$MNT/home/phablet/.ssh"
-    chmod 600 "$MNT/root/.ssh/authorized_keys" "$MNT/home/phablet/.ssh/authorized_keys"
-    chroot "$MNT" chown -R 32011:32011 /home/phablet/.ssh || true
-fi
+mkdir -p "$MNT/etc/ssh/sshd_config.d"
+cat > "$MNT/etc/ssh/sshd_config.d/99-usb-rndis-only.conf" << 'EOF'
+ListenAddress 10.15.19.82
+PermitRootLogin no
+PasswordAuthentication yes
+EOF
 
-# Set root password for emergency SSH, but DO NOT run chpasswd on phablet:
-# phablet is an extrausers account (/var/lib/extrausers/shadow). Leaving its hash
-# empty keeps LomiriSecurityPrivacyPanel in Swipe mode on first boot so the
-# setup wizard prompts for PIN/passphrase and Settings can change it cleanly.
-chroot "$MNT" /bin/bash -c "echo 'root:ubuntu' | chpasswd" || true
+# Leave phablet as a clean extrausers account (/var/lib/extrausers/shadow)
+# so LomiriSecurityPrivacyPanel stays in Swipe mode on first boot and the
+# setup wizard prompts for PIN/passphrase cleanly.
 
 # Configure USB RNDIS gadget (10.15.19.82/24, fixed MAC)
 cat > "$MNT/usr/local/sbin/usb-rndis.sh" << 'EOF'

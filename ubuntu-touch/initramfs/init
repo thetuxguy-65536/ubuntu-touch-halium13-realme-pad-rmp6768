@@ -311,15 +311,16 @@ mkdir -p /sysroot/etc/systemd/system/graphical.target.wants
 ln -sf /etc/systemd/system/backlight-on.service /sysroot/etc/systemd/system/graphical.target.wants/backlight-on.service
 ln -sf /etc/systemd/system/power-button.service /sysroot/etc/systemd/system/graphical.target.wants/power-button.service
 
-# 14. Ensure SSH is enabled and host key is installed
+# 14. Enable SSH restricted to USB RNDIS (10.15.19.82) without root login
 rm -f /sysroot/usr/lib/systemd/system/ssh.service.d/usb-moded-ssh.conf
 ln -sf /lib/systemd/system/ssh.service /sysroot/etc/systemd/system/multi-user.target.wants/ssh.service
-mkdir -p /sysroot/root/.ssh /sysroot/home/phablet/.ssh
-echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGmqOlP6wS8bTd/JiP4Cq2V745DmnVRHQMqkn+pJjC10 vansh@vansh-ThinkCentre-M720q" > /sysroot/root/.ssh/authorized_keys
-echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGmqOlP6wS8bTd/JiP4Cq2V745DmnVRHQMqkn+pJjC10 vansh@vansh-ThinkCentre-M720q" > /sysroot/home/phablet/.ssh/authorized_keys
-chmod 700 /sysroot/root/.ssh /sysroot/home/phablet/.ssh
-chmod 600 /sysroot/root/.ssh/authorized_keys /sysroot/home/phablet/.ssh/authorized_keys
-chown -R 32011:32011 /sysroot/home/phablet/.ssh 2>/dev/null || true
+mkdir -p /sysroot/etc/ssh/sshd_config.d
+cat > /sysroot/etc/ssh/sshd_config.d/99-usb-rndis-only.conf << 'SSHEOF'
+ListenAddress 10.15.19.82
+PermitRootLogin no
+PasswordAuthentication yes
+SSHEOF
+rm -f /sysroot/root/.ssh/authorized_keys
 
 # 16. Auto-expand userdata (mmcblk0p46) on first boot (for fastboot userdata.img installs)
 cat > /sysroot/etc/systemd/system/resize-userdata.service << 'RSEOF'
